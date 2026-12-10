@@ -16,7 +16,7 @@ let hasOpenItem = false;
 
 /*
  * Update the state of an accordion item.
- * Handles the active class, icon and accessibility attribute.
+ * Handles the active class, icon and accessibility attributes.
  */
 function setAccordionState(header, isActive) {
 
@@ -26,6 +26,9 @@ function setAccordionState(header, isActive) {
     // Access the element containing the icon.
     const icon = header.querySelector(".icon");
 
+    // Access the accordion content.
+    const content = item.querySelector(".accordion-content");
+
     // Add or remove the active class based on the supplied state.
     item.classList.toggle("active", isActive);
 
@@ -34,6 +37,9 @@ function setAccordionState(header, isActive) {
 
     // Update the accessibility attribute.
     header.setAttribute("aria-expanded", isActive);
+
+    // Prevent interaction with collapsed content.
+    content.inert = !isActive;
 
 }
 

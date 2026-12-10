@@ -31,14 +31,34 @@
     background-color: #eee;
 }
 
+/* Accordion content container. */
 .accordion-content {
-    /* Hide the accordion content initially. */
-    display: none;
-    padding: 0 20px;
+    display: grid;
+
+    /* Collapse the content initially. */
+    grid-template-rows: 0fr;
+
+    /* Animate the opening and closing of the content. */
+    transition: grid-template-rows 0.3s ease-in-out;
+
     color: #555;
 }
 
-/* Rule that displays the content whenever an accordion item has an active class. */
+/* Inner wrapper containing the accordion content. */
+.accordion-content-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+/* Expand the content whenever an accordion item has an active class. */
 .accordion-item.active .accordion-content {
-    display: block;
+    grid-template-rows: 1fr;
+}
+
+/* Respect the user's reduced motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .accordion-content {
+        transition: none;
+    }
 }
