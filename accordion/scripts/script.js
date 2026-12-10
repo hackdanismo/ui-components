@@ -22,24 +22,18 @@ let hasOpenItem = false;
 
 /*
  * Update the state of an accordion item.
- * Handles the active class, icon and accessibility attributes.
+ * Handles the active class and accessibility attributes.
  */
 function setAccordionState(header, isActive) {
 
     // Access the HTML element that contains the button.
     const item = header.parentElement;
 
-    // Access the element containing the icon.
-    const icon = header.querySelector(".icon");
-
     // Access the accordion content.
     const content = item.querySelector(".accordion-content");
 
     // Add or remove the active class based on the supplied state.
     item.classList.toggle("active", isActive);
-
-    // Toggle the icon between open and closed state.
-    icon.textContent = isActive ? "-" : "+";
 
     // Update the accessibility attribute.
     header.setAttribute("aria-expanded", isActive);

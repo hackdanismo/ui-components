@@ -25,10 +25,34 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 .accordion-header:hover {
     background-color: #eee;
+}
+
+/* SVG arrow icon. */
+.accordion-header .icon {
+    width: 20px;
+    height: 20px;
+
+    /* Prevent the icon from shrinking when the header text is long. */
+    flex-shrink: 0;
+
+    /* Set the initial rotation of the arrow. */
+    transform: rotate(0deg);
+
+    /* Rotate the arrow around its centre. */
+    transform-origin: center;
+
+    /* Disable transitions during initialisation. */
+    transition: none;
+}
+
+/* Rotate the arrow whenever the accordion item is active. */
+.accordion-item.active .accordion-header .icon {
+    transform: rotate(180deg);
 }
 
 /* Accordion content container. */
@@ -56,14 +80,22 @@
     grid-template-rows: 1fr;
 }
 
-/* Enable transitions once the accordion has been initialised. */
+/* Enable the sliding transition once the accordion has been initialised. */
 .accordion.is-initialised .accordion-content {
     transition: grid-template-rows 0.3s ease-in-out;
 }
 
+/* Enable the arrow rotation once the accordion has been initialised. */
+.accordion.is-initialised .accordion-header .icon {
+    transition: transform 0.3s ease-in-out;
+}
+
 /* Respect the user's reduced motion preferences. */
 @media (prefers-reduced-motion: reduce) {
-    .accordion.is-initialised .accordion-content {
+
+    .accordion.is-initialised .accordion-content,
+    .accordion.is-initialised .accordion-header .icon {
         transition: none;
     }
+
 }
