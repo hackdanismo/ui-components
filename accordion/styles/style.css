@@ -38,8 +38,8 @@
     /* Collapse the content initially. */
     grid-template-rows: 0fr;
 
-    /* Animate the opening and closing of the content. */
-    transition: grid-template-rows 0.3s ease-in-out;
+    /* Disable transitions during initialisation. */
+    transition: none;
 
     color: #555;
 }
@@ -56,9 +56,14 @@
     grid-template-rows: 1fr;
 }
 
+/* Enable transitions once the accordion has been initialised. */
+.accordion.is-initialised .accordion-content {
+    transition: grid-template-rows 0.3s ease-in-out;
+}
+
 /* Respect the user's reduced motion preferences. */
 @media (prefers-reduced-motion: reduce) {
-    .accordion-content {
+    .accordion.is-initialised .accordion-content {
         transition: none;
     }
 }

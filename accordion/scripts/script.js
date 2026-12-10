@@ -7,6 +7,12 @@ const allowMultiple = false;
 
 /*
  * Find every element that matches the specified CSS selector.
+ * Returns a NodeList containing all of the accordion containers.
+ */
+const accordions = document.querySelectorAll(".accordion");
+
+/*
+ * Find every element that matches the specified CSS selector.
  * Returns a NodeList containing all of the accordion buttons.
  */
 const headers = document.querySelectorAll(".accordion-header");
@@ -91,6 +97,24 @@ headers.forEach(header => {
 
         // Update the state of the clicked accordion item.
         setAccordionState(header, isActive);
+
+    });
+
+});
+
+/*
+ * Enable transitions after the browser has rendered
+ * the initial accordion states.
+ */
+requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+        accordions.forEach(accordion => {
+
+            accordion.classList.add("is-initialised");
+
+        });
 
     });
 
